@@ -25,7 +25,7 @@ public class RoomService {
         room.setPricePerNight(roomDTO.getPricePerNight());
         room.setDescription(roomDTO.getDescription());
         room.setCapacity(roomDTO.getCapacity());
-        room.setAvailable(roomDTO.getAvailable() != null ? roomDTO.getAvailable() : true);
+        room.setStatus("AVAILABLE");
 
         Room savedRoom = roomRepository.save(room);
         return mapToDTO(savedRoom);
@@ -80,7 +80,6 @@ public class RoomService {
         room.setPricePerNight(roomDTO.getPricePerNight());
         room.setDescription(roomDTO.getDescription());
         room.setCapacity(roomDTO.getCapacity());
-        room.setAvailable(roomDTO.getAvailable());
 
         Room updatedRoom = roomRepository.save(room);
         return mapToDTO(updatedRoom);
@@ -100,7 +99,7 @@ public class RoomService {
                 room.getPricePerNight(),
                 room.getDescription(),
                 room.getCapacity(),
-                room.getAvailable()
+                room.getStatus()
         );
     }
 }

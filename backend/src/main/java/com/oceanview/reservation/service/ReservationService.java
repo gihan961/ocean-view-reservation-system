@@ -54,7 +54,8 @@ public class ReservationService {
                 reservationDTO.getCheckInDate(),
                 reservationDTO.getCheckOutDate()
         );
-        double totalPrice = nights * room.getPricePerNight();
+        java.math.BigDecimal totalPrice = room.getPricePerNight()
+                .multiply(new java.math.BigDecimal(nights));
 
         Reservation reservation = new Reservation();
         reservation.setRoom(room);
@@ -65,7 +66,7 @@ public class ReservationService {
         reservation.setCheckOutDate(reservationDTO.getCheckOutDate());
         reservation.setNumberOfGuests(reservationDTO.getNumberOfGuests());
         reservation.setStatus(Reservation.ReservationStatus.PENDING);
-        reservation.setTotalPrice(totalPrice);
+        reservation.setTotalPrice(totalPrice.doubleValue());
         reservation.setNotes(reservationDTO.getNotes());
 
         Reservation savedReservation = reservationRepository.save(reservation);
