@@ -1,5 +1,6 @@
 package com.oceanview.reservation.dto;
 
+import com.oceanview.reservation.validation.ValidDateRange;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,16 +18,17 @@ import java.time.LocalDate;
  * - Guest Name: Required, 2-100 characters
  * - Guest Email: Required, valid email format
  * - Guest Phone: Required, valid phone format
- * - Check-in/out Dates: Required, check-out after check-in
- * - Number of Guests: Required, positive, <= room capacity
+ * - Check-in/out Dates: Required, check-out after check-in, not in past
+ * - Number of Guests: Required, positive, <= 6
  * 
  * @author OceanView Dev Team
- * @version 1.0
+ * @version 1.1
  * @since 2026-02-16
  */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@ValidDateRange  // Custom validator for date range
 public class ReservationRequestDTO {
 
     @NotNull(message = "Room ID is required")
@@ -42,7 +44,8 @@ public class ReservationRequestDTO {
     private String guestEmail;
 
     @NotBlank(message = "Guest phone is required")
-    @Pattern(regexp = "^[+]?[0-9]{10,}$", message = "Guest phone must be valid")
+    @Pattern(regexp = "^[+]?[0-9]{1,3}?[-\\s]?[(]?[0-9]{1,4}[)]?[-\\s]?[0-9]{1,4}[-\\s]?[0-9]{1,9}$|^[+]?[0-9]{10,}$", 
+             message = "Guest phone must be valid (e.g., +1 (555) 123-4567)")
     private String guestPhone;
 
     @NotNull(message = "Check-in date is required")
@@ -61,7 +64,7 @@ public class ReservationRequestDTO {
     private String notes;
 
     /**
-     * Validate that check-out date is after check-in date.
+     * Validates that check-out date is after check-in date.
      * 
      * @return true if valid, false otherwise
      */
