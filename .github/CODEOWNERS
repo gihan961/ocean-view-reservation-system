@@ -1,0 +1,39 @@
+# Ocean View Reservation System - Code Owners
+
+# Default owners for everything
+* @ocean-view-team
+
+# Backend Java files
+/backend/src/main/java/com/oceanview/reservation/controller/ @backend-team
+/backend/src/main/java/com/oceanview/reservation/service/ @backend-team
+/backend/src/main/java/com/oceanview/reservation/repository/ @backend-team
+/backend/src/main/java/com/oceanview/reservation/security/ @security-team
+/backend/src/main/java/com/oceanview/reservation/config/ @backend-team
+
+# Tests
+/backend/src/test/ @qa-team
+
+# Frontend files
+/frontend/ @frontend-team
+/frontend/js/ @frontend-team
+/frontend/css/ @frontend-team
+/frontend/pages/ @frontend-team
+
+# Documentation
+*.md @doc-team
+/docs/ @doc-team
+
+# Database
+database_schema.sql @dba-team
+
+# Configuration
+pom.xml @devops-team
+.gitignore @devops-team
+.github/ @devops-team
+
+# Build and deployment
+/target/ @devops-team
+Dockerfile @devops-team
+
+# Root README
+/README.md @ocean-view-team
