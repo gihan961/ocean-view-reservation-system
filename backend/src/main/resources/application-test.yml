@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: ocean-view-reservation-system
+  
+  datasource:
+    url: jdbc:h2:mem:testdb?MODE=MySQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    show-sql: false
+  
+  mvc:
+    static-path-pattern: /static/**
+    view:
+      prefix: /templates/
+      suffix: .html
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.oceanview: DEBUG
+    org.springframework.test: DEBUG
+
+# JWT Configuration for testing
+jwt:
+  secret: test-secret-key-for-unit-tests
+  expiration: 900000
+  refresh-expiration: 604800000
