@@ -1,0 +1,576 @@
+/**
+ * Ocean View Reservation System - Form Styles
+ * 
+ * Provides comprehensive styling for all form elements including:
+ * - Input fields (text, email, password, date, etc.)
+ * - Form layouts and grouping
+ * - Validation feedback (success, error, warning)
+ * - Buttons and actions
+ * - Accessibility features
+ */
+
+/**
+ * Form Container
+ */
+
+form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-inline {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.form-inline .form-group {
+  flex: 1;
+  min-width: 250px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.form-row.three-column {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/**
+ * Labels
+ */
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary);
+  font-size: 0.95rem;
+}
+
+label .required {
+  color: var(--color-danger);
+  margin-left: var(--spacing-xs);
+}
+
+label .help-text {
+  display: block;
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  margin-top: var(--spacing-xs);
+}
+
+/**
+ * Input Fields
+ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="phone"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: white;
+  transition: var(--transition);
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+input[type="phone"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/**
+ * Textarea
+ */
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: 'Courier New', monospace;
+}
+
+/**
+ * Select Dropdown
+ */
+
+select {
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%232c3e50'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-md) center;
+  background-size: 1.25rem;
+  padding-right: calc(2.5rem + var(--spacing-md));
+}
+
+select:disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2395a5a6'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/**
+ * Checkboxes and Radio Buttons
+ */
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-right: var(--spacing-md);
+  accent-color: var(--color-secondary);
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  margin-bottom: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.form-check-inline {
+  display: inline-flex;
+  margin-right: var(--spacing-xl);
+}
+
+/**
+ * Disabled and Read-only Fields
+ */
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: var(--color-light);
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: var(--color-border);
+}
+
+input[readonly],
+textarea[readonly],
+select[readonly] {
+  background-color: var(--color-light);
+  cursor: default;
+}
+
+/**
+ * Validation States
+ */
+
+input:valid,
+textarea:valid,
+select:valid {
+  border-color: var(--color-success);
+}
+
+input:invalid,
+textarea:invalid,
+select:invalid {
+  border-color: var(--color-danger);
+}
+
+/* Custom validation states via classes */
+
+.form-group.is-valid input,
+.form-group.is-valid textarea,
+.form-group.is-valid select {
+  border-color: var(--color-success);
+  background-color: #f1f9f6;
+}
+
+.form-group.is-invalid input,
+.form-group.is-invalid textarea,
+.form-group.is-invalid select {
+  border-color: var(--color-danger);
+  background-color: #fef5f5;
+}
+
+.form-group.is-warning input,
+.form-group.is-warning textarea,
+.form-group.is-warning select {
+  border-color: var(--color-warning);
+  background-color: #fffbf0;
+}
+
+/**
+ * Validation Feedback Messages
+ */
+
+.invalid-feedback,
+.valid-feedback,
+.warning-feedback {
+  display: none;
+  font-size: 0.85rem;
+  margin-top: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.invalid-feedback {
+  color: var(--color-danger);
+}
+
+.valid-feedback {
+  color: var(--color-success);
+}
+
+.warning-feedback {
+  color: var(--color-warning);
+}
+
+.form-group.is-invalid .invalid-feedback {
+  display: block;
+}
+
+.form-group.is-valid .valid-feedback {
+  display: block;
+}
+
+.form-group.is-warning .warning-feedback {
+  display: block;
+}
+
+/**
+ * Buttons
+ */
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Primary Button */
+
+button.primary,
+input[type="submit"],
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: white;
+}
+
+button.primary:hover,
+input[type="submit"]:hover,
+.btn-primary:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+button.primary:active,
+input[type="submit"]:active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+
+button.secondary,
+.btn-secondary {
+  background-color: var(--color-gray);
+  color: white;
+}
+
+button.secondary:hover,
+.btn-secondary:hover {
+  background-color: #7f8c8d;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Success Button */
+
+button.success,
+.btn-success {
+  background-color: var(--color-success);
+  color: white;
+}
+
+button.success:hover,
+.btn-success:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Danger Button */
+
+button.danger,
+input[type="reset"],
+.btn-danger {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+button.danger:hover,
+input[type="reset"]:hover,
+.btn-danger:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Outline Button */
+
+button.outline,
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-secondary);
+  border: 2px solid var(--color-secondary);
+}
+
+button.outline:hover,
+.btn-outline:hover {
+  background-color: var(--color-secondary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Disabled Button */
+
+button:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+button:disabled:hover,
+input[type="submit"]:disabled:hover,
+input[type="reset"]:disabled:hover,
+.btn:disabled:hover {
+  box-shadow: none;
+}
+
+/* Small Button */
+
+.btn-sm,
+button.btn-sm {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.9rem;
+}
+
+/* Large Button */
+
+.btn-lg,
+button.btn-lg {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: 1.1rem;
+}
+
+/* Block Button (full width) */
+
+.btn-block,
+button.btn-block {
+  width: 100%;
+}
+
+/**
+ * Button Groups
+ */
+
+.button-group {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-lg);
+}
+
+.button-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+/**
+ * Form Fieldset
+ */
+
+fieldset {
+  border: 1px solid var(--color-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+legend {
+  padding: 0 var(--spacing-md);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+/**
+ * Form Sections
+ */
+
+.form-section {
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-light);
+}
+
+.form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.form-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+/**
+ * Responsive Form Design
+ */
+
+@media (max-width: 1024px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row.three-column {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .form-inline .form-group {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="phone"],
+  input[type="url"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  .btn {
+    padding: var(--spacing-lg) var(--spacing-md);
+    width: 100%;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .button-group button,
+  .button-group .btn {
+    width: 100%;
+  }
+  
+  fieldset {
+    padding: var(--spacing-md);
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/**
+ * Loading States
+ */
+
+button.loading,
+input[type="submit"].loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+button.loading::after,
+input[type="submit"].loading::after {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

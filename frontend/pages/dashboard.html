@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ocean View Reservation System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">🌊 Ocean View</a>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="add-reservation.html">New Reservation</a>
+                <a href="view-reservation.html">My Reservations</a>
+                <a href="bill.html">Billing</a>
+                <a href="help.html">Help</a>
+            </nav>
+            <div class="nav-user">
+                <span class="user-info">Welcome, <span id="userName">User</span></span>
+                <button id="logoutBtn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer; font-weight: 500;">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container-lg">
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+            
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Dashboard</h1>
+                <div class="dashboard-actions">
+                    <a href="add-reservation.html" class="btn btn-primary">+ New Reservation</a>
+                </div>
+            </div>
+            
+            <!-- Statistics Section -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalReservations">0</div>
+                    <div class="stat-label">Total Reservations</div>
+                </div>
+                <div class="stat-card stat-success">
+                    <div class="stat-number" id="confirmedCount">0</div>
+                    <div class="stat-label">Confirmed</div>
+                </div>
+                <div class="stat-card stat-warning">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card stat-danger">
+                    <div class="stat-number" id="cancelledCount">0</div>
+                    <div class="stat-label">Cancelled</div>
+                </div>
+            </div>
+            
+            <!-- Recent Reservations Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Reservations</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Reservation List -->
+                    <div class="reservation-list" id="reservationList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📅</div>
+                            <div class="empty-state-title">No Reservations Yet</div>
+                            <div class="empty-state-text">You haven't created any reservations yet. Start by creating your first reservation.</div>
+                            <a href="add-reservation.html" class="btn btn-primary">Create Reservation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ocean View Reservation System. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        /**
+         * Dashboard Page Handler
+         */
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // DOM Elements
+        const alertContainer = document.getElementById('alertContainer');
+        const userNameSpan = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const reservationList = document.getElementById('reservationList');
+        const totalReservationsEl = document.getElementById('totalReservations');
+        const confirmedCountEl = document.getElementById('confirmedCount');
+        const pendingCountEl = document.getElementById('pendingCount');
+        const cancelledCountEl = document.getElementById('cancelledCount');
+        
+        /**
+         * Get authentication token
+         */
+        function getAuthToken() {
+            return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        }
+        
+        /**
+         * Check if user is authenticated
+         */
+        function checkAuthentication() {
+            const token = getAuthToken();
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        /**
+         * Display alert message
+         */
+        function showAlert(message, type = 'danger') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        /**
+         * Fetch user profile
+         */
+        async function loadUserProfile() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const firstName = data.firstName || 'User';
+                    userNameSpan.textContent = firstName;
+                    localStorage.setItem('userInfo', JSON.stringify(data));
+                } else if (response.status === 401) {
+                    // Token expired
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading user profile:', error);
+            }
+        }
+        
+        /**
+         * Load reservations
+         */
+        async function loadReservations() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/reservations`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const reservations = await response.json();
+                    displayReservations(reservations);
+                    updateStatistics(reservations);
+                } else if (response.status === 401) {
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading reservations:', error);
+                showAlert('Failed to load reservations. Please try again.', 'danger');
+            }
+        }
+        
+        /**
+         * Display reservations
+         */
+        function displayReservations(reservations) {
+            if (!reservations || reservations.length === 0) {
+                reservationList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <div class="empty-state-title">No Reservations Yet</div>
+                        <div class="empty-state-text">You haven't created any reservations yet. Start by creating your first reservation.</div>
+                        <a href="add-reservation.html" class="btn btn-primary" style="margin-top: 1rem;">Create Reservation</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Show only first 5 reservations on dashboard
+            const displayReservations = reservations.slice(0, 5);
+            
+            reservationList.innerHTML = displayReservations.map(reservation => `
+                <div class="reservation-card status-${reservation.status ? reservation.status.toLowerCase() : 'pending'}">
+                    <div class="reservation-header">
+                        <div class="reservation-info">
+                            <div class="reservation-id">Reservation #${reservation.id}</div>
+                            <div class="reservation-room">${reservation.roomType || 'Standard Room'}</div>
+                            <div class="reservation-dates">
+                                <div class="reservation-date">
+                                    <span class="date-icon">📅</span>
+                                    ${formatDate(reservation.checkInDate)} to ${formatDate(reservation.checkOutDate)}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="reservation-status status-${reservation.status ? reservation.status.toLowerCase() : 'pending'}">
+                            ${reservation.status || 'Pending'}
+                        </span>
+                    </div>
+                    <div class="reservation-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Guests</div>
+                            <div class="detail-value">${reservation.numberOfGuests || 1}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Total Price</div>
+                            <div class="detail-value">$${(reservation.totalPrice || 0).toFixed(2)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Created</div>
+                            <div class="detail-value">${formatDate(reservation.createdDate)}</div>
+                        </div>
+                    </div>
+                    <div class="reservation-actions">
+                        <a href="view-reservation.html?id=${reservation.id}" class="btn btn-outline">View Details</a>
+                        ${reservation.status === 'CONFIRMED' ? `
+                            <button onclick="cancelReservation(${reservation.id})" class="btn btn-danger">Cancel</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        /**
+         * Update statistics
+         */
+        function updateStatistics(reservations) {
+            const total = reservations.length;
+            const confirmed = reservations.filter(r => r.status === 'CONFIRMED').length;
+            const pending = reservations.filter(r => r.status === 'PENDING').length;
+            const cancelled = reservations.filter(r => r.status === 'CANCELLED').length;
+            
+            totalReservationsEl.textContent = total;
+            confirmedCountEl.textContent = confirmed;
+            pendingCountEl.textContent = pending;
+            cancelledCountEl.textContent = cancelled;
+        }
+        
+        /**
+         * Format date
+         */
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        
+        /**
+         * Cancel reservation
+         */
+        async function cancelReservation(reservationId) {
+            if (!confirm('Are you sure you want to cancel this reservation?')) {
+                return;
+            }
+            
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/reservations/${reservationId}/cancel`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    showAlert('Reservation cancelled successfully.', 'success');
+                    loadReservations();
+                } else {
+                    showAlert('Failed to cancel reservation. Please try again.', 'danger');
+                }
+            } catch (error) {
+                console.error('Error cancelling reservation:', error);
+                showAlert('Error cancelling reservation. Please try again.', 'danger');
+            }
+        }
+        
+        /**
+         * Logout user
+         */
+        function logoutUser() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userInfo');
+            sessionStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+        
+        /**
+         * Initialize page
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!checkAuthentication()) {
+                return;
+            }
+            
+            // Load user profile and reservations
+            loadUserProfile();
+            loadReservations();
+            
+            // Setup logout button
+            logoutBtn.addEventListener('click', logoutUser);
+            
+            // Refresh data every 5 minutes
+            setInterval(loadReservations, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

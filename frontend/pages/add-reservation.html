@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Reservation - Ocean View Reservation System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">🌊 Ocean View</a>
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="add-reservation.html" class="active">New Reservation</a>
+                <a href="view-reservation.html">My Reservations</a>
+                <a href="bill.html">Billing</a>
+                <a href="help.html">Help</a>
+            </nav>
+            <div class="nav-user">
+                <span class="user-info">Welcome, <span id="userName">User</span></span>
+                <button id="logoutBtn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer; font-weight: 500;">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container">
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+            
+            <!-- Page Header -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h1>Create New Reservation</h1>
+                    <p style="color: #95a5a6; margin-top: 0.5rem;">Fill in the details below to create a new reservation.</p>
+                </div>
+            </div>
+            
+            <!-- Reservation Form -->
+            <div class="card">
+                <form id="reservationForm" name="reservationForm" novalidate>
+                    <!-- Step 1: Check-in and Check-out Dates -->
+                    <div class="form-section">
+                        <div class="form-section-title">📅 Select Dates</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkInDate">
+                                    Check-in Date
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="checkInDate" 
+                                    name="checkInDate"
+                                    required
+                                >
+                                <div class="invalid-feedback">Check-in date is required.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="checkOutDate">
+                                    Check-out Date
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="checkOutDate" 
+                                    name="checkOutDate"
+                                    required
+                                >
+                                <div class="invalid-feedback">Check-out date is required and must be after check-in date.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Room Selection -->
+                    <div class="form-section">
+                        <div class="form-section-title">🏠 Select Room</div>
+                        
+                        <div class="form-group">
+                            <label for="roomType">
+                                Room Type
+                                <span class="required">*</span>
+                            </label>
+                            <select id="roomType" name="roomType" required>
+                                <option value="">-- Select a room type --</option>
+                                <option value="STANDARD">Standard Room - $100/night</option>
+                                <option value="DELUXE">Deluxe Room - $150/night</option>
+                                <option value="SUITE">Suite - $200/night</option>
+                                <option value="OCEAN_VIEW">Ocean View Suite - $250/night</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a room type.</div>
+                        </div>
+                        
+                        <div id="roomDescription" style="background-color: #f9f9f9; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; display: none;">
+                            <div id="roomDescText"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Guest Information -->
+                    <div class="form-section">
+                        <div class="form-section-title">👥 Guest Information</div>
+                        
+                        <div class="form-group">
+                            <label for="numberOfGuests">
+                                Number of Guests
+                                <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                id="numberOfGuests" 
+                                name="numberOfGuests"
+                                min="1"
+                                max="4"
+                                required
+                                placeholder="Number of guests"
+                            >
+                            <div class="invalid-feedback">Please enter a valid number of guests (1-4).</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guestFirstName">
+                                    First Name
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="guestFirstName" 
+                                    name="guestFirstName"
+                                    required
+                                    minlength="2"
+                                    placeholder="First name"
+                                >
+                                <div class="invalid-feedback">First name is required.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guestLastName">
+                                    Last Name
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="guestLastName" 
+                                    name="guestLastName"
+                                    required
+                                    minlength="2"
+                                    placeholder="Last name"
+                                >
+                                <div class="invalid-feedback">Last name is required.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guestEmail">
+                                    Email Address
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="guestEmail" 
+                                    name="guestEmail"
+                                    required
+                                    placeholder="Email address"
+                                >
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guestPhone">
+                                    Phone Number
+                                    <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="guestPhone" 
+                                    name="guestPhone"
+                                    required
+                                    placeholder="+1 (555) 123-4567"
+                                    pattern="[\d\s\-\+\(\)]+"
+                                >
+                                <div class="invalid-feedback">Please enter a valid phone number.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Special Requests -->
+                    <div class="form-section">
+                        <div class="form-section-title">💬 Special Requests (Optional)</div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">
+                                Special Requests or Notes
+                            </label>
+                            <textarea 
+                                id="specialRequests" 
+                                name="specialRequests"
+                                placeholder="Any special requests or notes for your reservation..."
+                                rows="4"
+                            ></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Reservation Summary -->
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Duration</div>
+                                <div style="font-size: 1.25rem; font-weight: bold;" id="durationText">0 nights</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Total Price</div>
+                                <div style="font-size: 1.5rem; font-weight: bold;" id="totalPriceText">$0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="button-group">
+                        <a href="dashboard.html" class="btn btn-outline">Cancel</a>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Create Reservation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ocean View Reservation System. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        /**
+         * Add Reservation Page Handler
+         */
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // Room prices
+        const ROOM_PRICES = {
+            'STANDARD': 100,
+            'DELUXE': 150,
+            'SUITE': 200,
+            'OCEAN_VIEW': 250
+        };
+        
+        const ROOM_DESCRIPTIONS = {
+            'STANDARD': 'Comfortable room with basic amenities, private bathroom, and city view.',
+            'DELUXE': 'Spacious room with premium amenities, elegant decor, and partial ocean view.',
+            'SUITE': 'Large suite with living area, bedroom, premium fixtures, and ocean view.',
+            'OCEAN_VIEW': 'Luxury suite with panoramic ocean views, high-end amenities, and private balcony.'
+        };
+        
+        // DOM Elements
+        const alertContainer = document.getElementById('alertContainer');
+        const userNameSpan = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const reservationForm = document.getElementById('reservationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const checkInDateInput = document.getElementById('checkInDate');
+        const checkOutDateInput = document.getElementById('checkOutDate');
+        const roomTypeSelect = document.getElementById('roomType');
+        const durationText = document.getElementById('durationText');
+        const totalPriceText = document.getElementById('totalPriceText');
+        const roomDescription = document.getElementById('roomDescription');
+        const roomDescText = document.getElementById('roomDescText');
+        
+        /**
+         * Get authentication token
+         */
+        function getAuthToken() {
+            return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        }
+        
+        /**
+         * Check if user is authenticated
+         */
+        function checkAuthentication() {
+            const token = getAuthToken();
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        /**
+         * Display alert message
+         */
+        function showAlert(message, type = 'danger') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+        }
+        
+        /**
+         * Load user profile
+         */
+        async function loadUserProfile() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const firstName = data.firstName || 'User';
+                    userNameSpan.textContent = firstName;
+                    
+                    // Prefill guest information
+                    document.getElementById('guestFirstName').value = data.firstName || '';
+                    document.getElementById('guestLastName').value = data.lastName || '';
+                    document.getElementById('guestEmail').value = data.email || '';
+                    document.getElementById('guestPhone').value = data.phone || '';
+                } else if (response.status === 401) {
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading user profile:', error);
+            }
+        }
+        
+        /**
+         * Calculate reservation price and duration
+         */
+        function calculatePrice() {
+            const checkInDate = new Date(checkInDateInput.value);
+            const checkOutDate = new Date(checkOutDateInput.value);
+            const roomType = roomTypeSelect.value;
+            
+            if (!checkInDateInput.value || !checkOutDateInput.value || !roomType) {
+                durationText.textContent = '0 nights';
+                totalPriceText.textContent = '$0.00';
+                return;
+            }
+            
+            // Calculate nights
+            const timeDiff = checkOutDate - checkInDate;
+            const nights = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            if (nights <= 0) {
+                durationText.textContent = '0 nights';
+                totalPriceText.textContent = '$0.00';
+                return;
+            }
+            
+            // Calculate total price
+            const pricePerNight = ROOM_PRICES[roomType] || 0;
+            const totalPrice = nights * pricePerNight;
+            
+            durationText.textContent = `${nights} night${nights !== 1 ? 's' : ''}`;
+            totalPriceText.textContent = `$${totalPrice.toFixed(2)}`;
+        }
+        
+        /**
+         * Display room description
+         */
+        function displayRoomDescription() {
+            const roomType = roomTypeSelect.value;
+            
+            if (roomType && ROOM_DESCRIPTIONS[roomType]) {
+                roomDescText.textContent = ROOM_DESCRIPTIONS[roomType];
+                roomDescription.style.display = 'block';
+            } else {
+                roomDescription.style.display = 'none';
+            }
+        }
+        
+        /**
+         * Set minimum check-out date
+         */
+        function setMinCheckOutDate() {
+            if (checkInDateInput.value) {
+                const checkInDate = new Date(checkInDateInput.value);
+                checkInDate.setDate(checkInDate.getDate() + 1);
+                
+                const minDate = checkInDate.toISOString().split('T')[0];
+                checkOutDateInput.min = minDate;
+                
+                if (checkOutDateInput.value && checkOutDateInput.value <= checkInDateInput.value) {
+                    checkOutDateInput.value = minDate;
+                }
+            }
+        }
+        
+        /**
+         * Set minimum check-in date to today
+         */
+        function setMinCheckInDate() {
+            const today = new Date().toISOString().split('T')[0];
+            checkInDateInput.min = today;
+        }
+        
+        /**
+         * Handle form submission
+         */
+        reservationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            if (!reservationForm.checkValidity()) {
+                reservationForm.classList.add('was-validated');
+                return;
+            }
+            
+            // Validate dates
+            const checkInDate = new Date(checkInDateInput.value);
+            const checkOutDate = new Date(checkOutDateInput.value);
+            
+            if (checkOutDate <= checkInDate) {
+                showAlert('Check-out date must be after check-in date.', 'danger');
+                return;
+            }
+            
+            // Prepare form data
+            const formData = {
+                checkInDate: checkInDateInput.value,
+                checkOutDate: checkOutDateInput.value,
+                roomType: roomTypeSelect.value,
+                numberOfGuests: parseInt(document.getElementById('numberOfGuests').value),
+                guestFirstName: document.getElementById('guestFirstName').value.trim(),
+                guestLastName: document.getElementById('guestLastName').value.trim(),
+                guestEmail: document.getElementById('guestEmail').value.trim(),
+                guestPhone: document.getElementById('guestPhone').value.trim(),
+                specialRequests: document.getElementById('specialRequests').value.trim()
+            };
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Reservation...';
+            
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/reservations`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert('Reservation created successfully!', 'success');
+                    
+                    // Redirect to view reservation after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = `view-reservation.html?id=${data.id}`;
+                    }, 2000);
+                } else {
+                    const errorMessage = data.message || 'Failed to create reservation. Please try again.';
+                    showAlert(errorMessage, 'danger');
+                }
+            } catch (error) {
+                console.error('Error creating reservation:', error);
+                showAlert('Unable to connect to server. Please try again.', 'danger');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Reservation';
+            }
+        });
+        
+        /**
+         * Logout user
+         */
+        function logoutUser() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userInfo');
+            sessionStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+        
+        /**
+         * Initialize page
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!checkAuthentication()) {
+                return;
+            }
+            
+            // Load user profile
+            loadUserProfile();
+            
+            // Setup event listeners
+            logoutBtn.addEventListener('click', logoutUser);
+            checkInDateInput.addEventListener('change', () => {
+                setMinCheckOutDate();
+                calculatePrice();
+            });
+            checkOutDateInput.addEventListener('change', calculatePrice);
+            roomTypeSelect.addEventListener('change', () => {
+                calculatePrice();
+                displayRoomDescription();
+            });
+            
+            // Set minimum check-in date to today
+            setMinCheckInDate();
+        });
+    </script>
+</body>
+</html>

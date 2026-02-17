@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Ocean View Reservation System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        main {
+            padding: 2rem;
+            flex: none;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            padding: 3rem;
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .register-logo {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-title {
+            font-size: 1.75rem;
+            color: #2c3e50;
+            margin: 0.5rem 0;
+        }
+        
+        .register-subtitle {
+            color: #95a5a6;
+            font-size: 0.95rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .register-button {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .register-button:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.2);
+        }
+        
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .register-login {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .register-login p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-login a {
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        .alert {
+            margin-bottom: 1.5rem;
+        }
+        
+        .password-requirements {
+            background-color: #f9f9f9;
+            border: 1px solid #ecf0f1;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+            color: #95a5a6;
+        }
+        
+        .requirement.met {
+            color: #27ae60;
+        }
+        
+        .requirement-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+            
+            .register-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="register-container">
+            <div class="register-header">
+                <div class="register-logo">🌊</div>
+                <h1 class="register-title">Create Account</h1>
+                <p class="register-subtitle">Ocean View Reservation System</p>
+            </div>
+            
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+            
+            <!-- Registration Form -->
+            <form id="registerForm" name="registerForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">
+                            First Name
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName"
+                            placeholder="First name"
+                            required
+                            minlength="2"
+                        >
+                        <div class="invalid-feedback">First name is required (min 2 characters).</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">
+                            Last Name
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName"
+                            placeholder="Last name"
+                            required
+                            minlength="2"
+                        >
+                        <div class="invalid-feedback">Last name is required (min 2 characters).</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">
+                        Email Address
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone"
+                        placeholder="+1 (555) 123-4567"
+                        pattern="[\d\s\-\+\(\)]+"
+                    >
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        placeholder="Create a strong password"
+                        required
+                        minlength="8"
+                    >
+                    <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                    
+                    <div class="password-requirements">
+                        <div class="requirement" id="req-length">
+                            <span class="requirement-icon">○</span>
+                            At least 8 characters
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <span class="requirement-icon">○</span>
+                            At least one uppercase letter
+                        </div>
+                        <div class="requirement" id="req-lowercase">
+                            <span class="requirement-icon">○</span>
+                            At least one lowercase letter
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <span class="requirement-icon">○</span>
+                            At least one number
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm Password
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword"
+                        placeholder="Re-enter your password"
+                        required
+                    >
+                    <div class="invalid-feedback" id="confirmPasswordError">Passwords do not match.</div>
+                </div>
+                
+                <div class="form-check">
+                    <input 
+                        type="checkbox" 
+                        id="agreeTerms" 
+                        name="agreeTerms"
+                        required
+                    >
+                    <label for="agreeTerms">
+                        I agree to the Terms of Service and Privacy Policy
+                        <span class="required">*</span>
+                    </label>
+                    <div class="invalid-feedback" style="display: block; margin-top: 0.5rem;">You must agree to the terms to continue.</div>
+                </div>
+                
+                <button type="submit" class="register-button" id="registerBtn">
+                    Create Account
+                </button>
+            </form>
+            
+            <div class="register-login">
+                <p>Already have an account?</p>
+                <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        /**
+         * Registration Form Handler
+         */
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const alertContainer = document.getElementById('alertContainer');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        
+        /**
+         * Display alert message
+         */
+        function showAlert(message, type = 'danger') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        /**
+         * Check password requirements
+         */
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            
+            // Check length
+            const lengthCheck = password.length >= 8;
+            updateRequirement('req-length', lengthCheck);
+            
+            // Check uppercase
+            const uppercaseCheck = /[A-Z]/.test(password);
+            updateRequirement('req-uppercase', uppercaseCheck);
+            
+            // Check lowercase
+            const lowercaseCheck = /[a-z]/.test(password);
+            updateRequirement('req-lowercase', lowercaseCheck);
+            
+            // Check number
+            const numberCheck = /[0-9]/.test(password);
+            updateRequirement('req-number', numberCheck);
+        });
+        
+        /**
+         * Update requirement indicator
+         */
+        function updateRequirement(id, met) {
+            const element = document.getElementById(id);
+            if (met) {
+                element.classList.add('met');
+                element.querySelector('.requirement-icon').textContent = '✓';
+            } else {
+                element.classList.remove('met');
+                element.querySelector('.requirement-icon').textContent = '○';
+            }
+        }
+        
+        /**
+         * Validate password match
+         */
+        confirmPasswordInput.addEventListener('input', () => {
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordInput.classList.add('is-invalid');
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match.';
+            } else {
+                confirmPasswordInput.classList.remove('is-invalid');
+            }
+        });
+        
+        /**
+         * Handle form submission
+         */
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate password match
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                showAlert('Passwords do not match.', 'danger');
+                return;
+            }
+            
+            // Validate form
+            if (!registerForm.checkValidity()) {
+                registerForm.classList.add('was-validated');
+                return;
+            }
+            
+            // Get form data
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                password: passwordInput.value
+            };
+            
+            // Disable submit button
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+            
+            try {
+                // Call registration API
+                const response = await fetch('http://localhost:8080/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Show success message
+                    showAlert('Registration successful! Redirecting to login...', 'success');
+                    
+                    // Redirect to login after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    // Handle registration error
+                    const errorMessage = data.message || 'Registration failed. Please try again.';
+                    showAlert(errorMessage, 'danger');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAlert('Unable to connect to server. Please try again.', 'danger');
+            } finally {
+                // Re-enable submit button
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Account';
+            }
+        });
+        
+        /**
+         * Check if already logged in
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+            if (token) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

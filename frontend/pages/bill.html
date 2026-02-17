@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Ocean View Reservation System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .invoice-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 1.5rem;
+        }
+        
+        .invoice-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .invoice-number {
+            text-align: right;
+        }
+        
+        .invoice-label {
+            color: #95a5a6;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+        
+        .invoice-value {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .invoice-addresses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .invoice-address h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .invoice-address p {
+            margin-bottom: 0.25rem;
+            color: #34495e;
+        }
+        
+        .invoice-table {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        
+        .invoice-table thead {
+            background-color: #f5f5f5;
+        }
+        
+        .invoice-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .invoice-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+            color: #34495e;
+        }
+        
+        .invoice-table tr:last-child td {
+            border-bottom: 2px solid #2c3e50;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .invoice-summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+        }
+        
+        .invoice-summary-table {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .invoice-summary-table tr td {
+            padding: 0.75rem 0;
+            border: none;
+        }
+        
+        .invoice-summary-table tr td:first-child {
+            color: #95a5a6;
+        }
+        
+        .invoice-summary-table tr td:last-child {
+            text-align: right;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .invoice-summary-table tr.total {
+            background-color: #f5f5f5;
+            border-top: 2px solid #ecf0f1;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .invoice-summary-table tr.total td {
+            padding: 1rem 0.75rem;
+            font-size: 1.25rem;
+            color: #27ae60;
+        }
+        
+        .invoice-notes {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3498db;
+        }
+        
+        .invoice-notes h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .invoice-notes p {
+            color: #34495e;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        
+        .invoice-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding-top: 2rem;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .invoice-footer {
+            text-align: center;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            header, footer, .dashboard-header, .dashboard-actions {
+                display: none;
+            }
+            
+            .invoice-container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .invoice-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">🌊 Ocean View</a>
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="add-reservation.html">New Reservation</a>
+                <a href="view-reservation.html">My Reservations</a>
+                <a href="bill.html" class="active">Billing</a>
+                <a href="help.html">Help</a>
+            </nav>
+            <div class="nav-user">
+                <span class="user-info">Welcome, <span id="userName">User</span></span>
+                <button id="logoutBtn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer; font-weight: 500;">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container-lg">
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+            
+            <!-- Page Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Billing & Invoices</h1>
+            </div>
+            
+            <!-- Billing Summary -->
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSpent">$0.00</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeReservations">0</div>
+                    <div class="stat-label">Active Reservations</div>
+                </div>
+                <div class="stat-card stat-success">
+                    <div class="stat-number" id="completedReservations">0</div>
+                    <div class="stat-label">Completed Stays</div>
+                </div>
+            </div>
+            
+            <!-- Invoice List -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h2>Recent Invoices</h2>
+                </div>
+                <div class="card-body">
+                    <div id="invoiceList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">💰</div>
+                            <div class="empty-state-title">No Invoices Yet</div>
+                            <div class="empty-state-text">Your invoices will appear here once you have confirmed reservations.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sample Invoice Display (Modal) -->
+            <div id="invoiceModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto;">
+                <div class="invoice-container" style="margin-top: 2rem; margin-bottom: 2rem;">
+                    <button onclick="closeInvoiceModal()" style="float: right; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #95a5a6;">×</button>
+                    <div id="invoiceContent"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ocean View Reservation System. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        /**
+         * Billing Page Handler
+         */
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // State
+        let allReservations = [];
+        
+        // DOM Elements
+        const alertContainer = document.getElementById('alertContainer');
+        const userNameSpan = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const invoiceList = document.getElementById('invoiceList');
+        const totalSpentEl = document.getElementById('totalSpent');
+        const activeReservationsEl = document.getElementById('activeReservations');
+        const completedReservationsEl = document.getElementById('completedReservations');
+        const invoiceModal = document.getElementById('invoiceModal');
+        
+        /**
+         * Get authentication token
+         */
+        function getAuthToken() {
+            return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        }
+        
+        /**
+         * Check if user is authenticated
+         */
+        function checkAuthentication() {
+            const token = getAuthToken();
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        /**
+         * Display alert message
+         */
+        function showAlert(message, type = 'danger') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        /**
+         * Load user profile
+         */
+        async function loadUserProfile() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    userNameSpan.textContent = data.firstName || 'User';
+                } else if (response.status === 401) {
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading user profile:', error);
+            }
+        }
+        
+        /**
+         * Load reservations
+         */
+        async function loadReservations() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/reservations`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    allReservations = await response.json();
+                    displayBillingInfo();
+                    displayInvoices();
+                } else if (response.status === 401) {
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading reservations:', error);
+                showAlert('Failed to load billing information. Please try again.', 'danger');
+            }
+        }
+        
+        /**
+         * Display billing information
+         */
+        function displayBillingInfo() {
+            let totalSpent = 0;
+            let activeCount = 0;
+            let completedCount = 0;
+            
+            const now = new Date();
+            
+            allReservations.forEach(reservation => {
+                if (reservation.status === 'CONFIRMED' || reservation.status === 'COMPLETED') {
+                    totalSpent += reservation.totalPrice || 0;
+                }
+                
+                const checkOut = new Date(reservation.checkOutDate);
+                if (reservation.status === 'CONFIRMED' && checkOut > now) {
+                    activeCount++;
+                } else if (reservation.status === 'COMPLETED' || (checkOut <= now && reservation.status === 'CONFIRMED')) {
+                    completedCount++;
+                }
+            });
+            
+            totalSpentEl.textContent = `$${totalSpent.toFixed(2)}`;
+            activeReservationsEl.textContent = activeCount;
+            completedReservationsEl.textContent = completedCount;
+        }
+        
+        /**
+         * Display invoices
+         */
+        function displayInvoices() {
+            const confirmed = allReservations.filter(r => r.status === 'CONFIRMED' || r.status === 'COMPLETED');
+            
+            if (confirmed.length === 0) {
+                invoiceList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💰</div>
+                        <div class="empty-state-title">No Invoices Yet</div>
+                        <div class="empty-state-text">Your invoices will appear here once you have confirmed reservations.</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            invoiceList.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f5f5f5; border-bottom: 2px solid #ecf0f1;">
+                            <th style="padding: 1rem; text-align: left; color: #2c3e50; font-weight: 600;">Invoice</th>
+                            <th style="padding: 1rem; text-align: left; color: #2c3e50; font-weight: 600;">Reservation</th>
+                            <th style="padding: 1rem; text-align: left; color: #2c3e50; font-weight: 600;">Dates</th>
+                            <th style="padding: 1rem; text-align: right; color: #2c3e50; font-weight: 600;">Amount</th>
+                            <th style="padding: 1rem; text-align: center; color: #2c3e50; font-weight: 600;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${confirmed.map((res, index) => `
+                            <tr style="border-bottom: 1px solid #ecf0f1;">
+                                <td style="padding: 1rem; color: #2c3e50; font-weight: 600;">INV-${res.id}-${index + 1}</td>
+                                <td style="padding: 1rem; color: #34495e;">
+                                    ${res.roomType} - Reservation #${res.id}
+                                </td>
+                                <td style="padding: 1rem; color: #34495e;">
+                                    ${formatDate(res.checkInDate)} to ${formatDate(res.checkOutDate)}
+                                </td>
+                                <td style="padding: 1rem; text-align: right; color: #27ae60; font-weight: 600;">
+                                    $${(res.totalPrice || 0).toFixed(2)}
+                                </td>
+                                <td style="padding: 1rem; text-align: center;">
+                                    <button onclick="viewInvoice(${res.id})" style="background-color: #3498db; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer; font-weight: 500;">View</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        /**
+         * Format date
+         */
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        
+        /**
+         * View invoice
+         */
+        function viewInvoice(reservationId) {
+            const reservation = allReservations.find(r => r.id === reservationId);
+            if (!reservation) return;
+            
+            const nights = Math.ceil((new Date(reservation.checkOutDate) - new Date(reservation.checkInDate)) / (1000 * 60 * 60 * 24));
+            
+            const invoiceContent = document.getElementById('invoiceContent');
+            invoiceContent.innerHTML = `
+                <div class="invoice-header">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌊</div>
+                        <div class="invoice-title">OCEAN VIEW RESORT</div>
+                        <div style="color: #95a5a6; font-size: 0.9rem;">Reservation Management System</div>
+                    </div>
+                    <div class="invoice-number">
+                        <div class="invoice-label">Invoice Number</div>
+                        <div class="invoice-value">INV-${reservation.id}</div>
+                        <div class="invoice-label" style="margin-top: 1rem;">Issue Date</div>
+                        <div class="invoice-value">${new Date(reservation.createdDate).toLocaleDateString()}</div>
+                    </div>
+                </div>
+                
+                <div class="invoice-addresses">
+                    <div class="invoice-address">
+                        <h3>From</h3>
+                        <p>Ocean View Resort</p>
+                        <p>123 Coastal Avenue</p>
+                        <p>Seaside, CA 90210</p>
+                        <p style="margin-top: 0.5rem;">Phone: (555) 123-4567</p>
+                        <p>Email: info@oceanview.com</p>
+                    </div>
+                    <div class="invoice-address">
+                        <h3>Bill To</h3>
+                        <p>${reservation.guestFirstName} ${reservation.guestLastName}</p>
+                        <p>${reservation.guestEmail}</p>
+                        <p>${reservation.guestPhone}</p>
+                    </div>
+                </div>
+                
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th class="text-right">Quantity</th>
+                            <th class="text-right">Unit Price</th>
+                            <th class="text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>${reservation.roomType} Room</td>
+                            <td class="text-right">${nights}</td>
+                            <td class="text-right">$${(reservation.totalPrice / nights).toFixed(2)}</td>
+                            <td class="text-right">$${(reservation.totalPrice).toFixed(2)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="invoice-summary">
+                    <table class="invoice-summary-table">
+                        <tr>
+                            <td>Subtotal:</td>
+                            <td>$${(reservation.totalPrice).toFixed(2)}</td>
+                        </tr>
+                        <tr>
+                            <td>Tax (0%):</td>
+                            <td>$0.00</td>
+                        </tr>
+                        <tr class="total">
+                            <td>Total Due:</td>
+                            <td>$${(reservation.totalPrice).toFixed(2)}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="invoice-notes">
+                    <h4>Payment Information</h4>
+                    <p>Thank you for your reservation! Payment is due upon check-in. We accept all major credit cards and digital payments.</p>
+                </div>
+                
+                <div class="invoice-footer">
+                    <p>Thank you for choosing Ocean View Resort!</p>
+                </div>
+                
+                <div class="invoice-actions">
+                    <button onclick="closeInvoiceModal()" class="btn btn-outline">Close</button>
+                    <button onclick="printInvoice()" class="btn btn-primary">Print Invoice</button>
+                    <button onclick="downloadInvoice(${reservation.id})" class="btn btn-secondary">Download PDF</button>
+                </div>
+            `;
+            
+            invoiceModal.style.display = 'block';
+        }
+        
+        /**
+         * Close invoice modal
+         */
+        function closeInvoiceModal() {
+            invoiceModal.style.display = 'none';
+        }
+        
+        /**
+         * Print invoice
+         */
+        function printInvoice() {
+            window.print();
+        }
+        
+        /**
+         * Download invoice (placeholder)
+         */
+        function downloadInvoice(reservationId) {
+            showAlert('PDF download feature coming soon!', 'info');
+        }
+        
+        /**
+         * Logout user
+         */
+        function logoutUser() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userInfo');
+            sessionStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+        
+        /**
+         * Initialize page
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!checkAuthentication()) {
+                return;
+            }
+            
+            // Load data
+            loadUserProfile();
+            loadReservations();
+            
+            // Setup event listeners
+            logoutBtn.addEventListener('click', logoutUser);
+            
+            // Close modal when clicking outside
+            invoiceModal.addEventListener('click', (e) => {
+                if (e.target === invoiceModal) {
+                    closeInvoiceModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

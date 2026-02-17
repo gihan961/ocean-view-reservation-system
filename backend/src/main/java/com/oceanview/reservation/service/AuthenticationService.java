@@ -9,11 +9,16 @@ import com.oceanview.reservation.repository.RoleRepository;
 import com.oceanview.reservation.repository.UserRepository;
 import com.oceanview.reservation.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 
 /**
  * AuthenticationService handles user authentication and registration.
@@ -52,7 +57,7 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class AuthenticationService {
+public class AuthenticationService implements UserDetailsService {
 
     /**
      * UserRepository for database access (DAO pattern).
@@ -73,10 +78,10 @@ public class AuthenticationService {
     private final JwtUtil jwtUtil;
 
     /**
-     * BCryptPasswordEncoder for password hashing and verification.
-     * Spring Security provides this bean automatically.
+     * PasswordEncoder for password hashing and verification.
+     * Spring Security provides this bean automatically (BCryptPasswordEncoder).
      */
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
     /**
      * Authenticate user with email and password.
@@ -254,4 +259,35 @@ public class AuthenticationService {
     public String getRoleFromToken(String token) {
         return jwtUtil.getRoleFromToken(token);
     }
+
+    /**
+     * Load user by username (email) for Spring Security authentication.
+     * Implements UserDetailsService.loadUserByUsername(String username).
+     * 
+     * Spring Security calls this method during authentication to load user details.
+     * The returned UserDetails object contains credentials and authorities for authentication.
+     * 
+     * @param username User email address (used as username in authentication)
+     * @return UserDetails object with authorities and credentials
+     * @throws UsernameNotFoundException if user not found or inactive
+     */
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        // Find active user by email
+        User user = userRepository.findByEmailAndIsActiveTrue(username)
+            .orElseThrow(() -> new UsernameNotFoundException(
+                "User not found with email: " + username));
+        
+        // Create authority from user's role
+        SimpleGrantedAuthority authority = new SimpleGrantedAuthority(
+            "ROLE_" + user.getRole().getName().toUpperCase());
+        
+        // Return user details for Spring Security
+        return new org.springframework.security.core.userdetails.User(
+            user.getEmail(),
+            user.getPassword(),
+            Collections.singletonList(authority)
+        );
+    }
 }
+

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Ocean View Reservation System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .help-section {
+            margin-bottom: 3rem;
+        }
+        
+        .help-section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            border: 1px solid #ecf0f1;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #2c3e50;
+            transition: background-color 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.75rem;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.open .faq-question::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding: 0 1.25rem 1.25rem 1.25rem;
+            color: #34495e;
+            line-height: 1.8;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-label {
+            color: #95a5a6;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-value {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .help-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .help-topic {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .help-topic:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .help-topic-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .help-topic-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .help-topic-description {
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">🌊 Ocean View</a>
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="add-reservation.html">New Reservation</a>
+                <a href="view-reservation.html">My Reservations</a>
+                <a href="bill.html">Billing</a>
+                <a href="help.html" class="active">Help</a>
+            </nav>
+            <div class="nav-user">
+                <span class="user-info">Welcome, <span id="userName">User</span></span>
+                <button id="logoutBtn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer; font-weight: 500;">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container-lg">
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+            
+            <!-- Page Header -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h1>Help & Support</h1>
+                    <p style="color: #95a5a6; margin-top: 0.5rem;">Get answers to your questions and learn how to use the Ocean View Reservation System.</p>
+                </div>
+            </div>
+            
+            <!-- Help Topics -->
+            <div class="help-section">
+                <div class="help-topics">
+                    <div class="help-topic" onclick="scrollToSection('getting-started')">
+                        <div class="help-topic-icon">🚀</div>
+                        <div class="help-topic-title">Getting Started</div>
+                        <div class="help-topic-description">Create an account and make your first reservation</div>
+                    </div>
+                    <div class="help-topic" onclick="scrollToSection('reservations')">
+                        <div class="help-topic-icon">📅</div>
+                        <div class="help-topic-title">Reservations</div>
+                        <div class="help-topic-description">Learn how to create and manage reservations</div>
+                    </div>
+                    <div class="help-topic" onclick="scrollToSection('account')">
+                        <div class="help-topic-icon">👤</div>
+                        <div class="help-topic-title">Account Management</div>
+                        <div class="help-topic-description">Update your profile and security settings</div>
+                    </div>
+                    <div class="help-topic" onclick="scrollToSection('billing')">
+                        <div class="help-topic-icon">💰</div>
+                        <div class="help-topic-title">Billing & Payments</div>
+                        <div class="help-topic-description">Payment information and invoicing</div>
+                    </div>
+                    <div class="help-topic" onclick="scrollToSection('cancellation')">
+                        <div class="help-topic-icon">❌</div>
+                        <div class="help-topic-title">Cancellations</div>
+                        <div class="help-topic-description">Cancellation policies and process</div>
+                    </div>
+                    <div class="help-topic" onclick="scrollToSection('technical')">
+                        <div class="help-topic-icon">🛠️</div>
+                        <div class="help-topic-title">Technical Support</div>
+                        <div class="help-topic-description">Troubleshooting common issues</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Sections -->
+            
+            <!-- Getting Started -->
+            <div class="help-section" id="getting-started">
+                <div class="help-section-title">🚀 Getting Started</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I create an account?</div>
+                    <div class="faq-answer">
+                        Click on "Create an Account" on the login page. Fill in your email, password, and personal information. Make sure your password is at least 8 characters long and includes uppercase and lowercase letters, numbers. After registration, you can log in with your email and password.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Do I need to create an account to make a reservation?</div>
+                    <div class="faq-answer">
+                        Yes, an account is required to make and manage reservations. This allows us to track your bookings and provide personalized service. Your account also gives you access to your reservation history and billing information.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I reset my password?</div>
+                    <div class="faq-answer">
+                        On the login page, click "Forgot Password?" and enter your email address. You'll receive an email with instructions to reset your password. Follow the link in the email and create a new password.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reservations -->
+            <div class="help-section" id="reservations">
+                <div class="help-section-title">📅 Reservations</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I make a new reservation?</div>
+                    <div class="faq-answer">
+                        1. Click "New Reservation" from the dashboard<br>
+                        2. Select your check-in and check-out dates<br>
+                        3. Choose your room type<br>
+                        4. Enter the number of guests<br>
+                        5. Provide guest information<br>
+                        6. Add any special requests<br>
+                        7. Review the total price and click "Create Reservation"
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What room types are available?</div>
+                    <div class="faq-answer">
+                        We offer four room types:<br>
+                        • <strong>Standard Room</strong> - $100/night - Comfortable room with basic amenities<br>
+                        • <strong>Deluxe Room</strong> - $150/night - Spacious room with premium amenities<br>
+                        • <strong>Suite</strong> - $200/night - Large suite with living area and ocean view<br>
+                        • <strong>Ocean View Suite</strong> - $250/night - Luxury suite with panoramic views
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Can I modify my reservation?</div>
+                    <div class="faq-answer">
+                        You can modify your reservation dates by cancelling the current reservation and creating a new one. Please contact our support team if you need to change room types or other details.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What is the minimum length of stay?</div>
+                    <div class="faq-answer">
+                        The minimum length of stay is 1 night. You can book from one night up to several months in advance. Longer stays may be eligible for special rates - contact us for more information.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Management -->
+            <div class="help-section" id="account">
+                <div class="help-section-title">👤 Account Management</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I update my profile?</div>
+                    <div class="faq-answer">
+                        Go to your dashboard and click on your profile. You can update your name, email, phone number, and other personal information. Save your changes when you're done.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Is my personal information secure?</div>
+                    <div class="faq-answer">
+                        Yes, your information is protected with industry-standard encryption and security measures. We never share your personal information with third parties without your consent. See our Privacy Policy for more details.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I change my password?</div>
+                    <div class="faq-answer">
+                        Go to your account settings and select "Change Password". Enter your current password and then your new password twice. Your new password must be at least 8 characters long and include uppercase and lowercase letters, and numbers.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Billing -->
+            <div class="help-section" id="billing">
+                <div class="help-section-title">💰 Billing & Payments</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">When do I need to pay?</div>
+                    <div class="faq-answer">
+                        Payment is due upon check-in. We accept all major credit cards and digital payment methods. You'll receive an invoice and payment details when you complete your reservation.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What payment methods do you accept?</div>
+                    <div class="faq-answer">
+                        We accept all major credit cards (Visa, Mastercard, American Express), debit cards, and digital payment methods including PayPal and Apple Pay.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Can I get an invoice?</div>
+                    <div class="faq-answer">
+                        Yes, you can view and download invoices from the Billing section of your dashboard. Invoices include all reservation details and pricing information.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Are there any hidden fees?</div>
+                    <div class="faq-answer">
+                        No, the price quoted is the final price. There are no hidden fees or surprises. The total includes all applicable taxes and charges.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cancellations -->
+            <div class="help-section" id="cancellation">
+                <div class="help-section-title">❌ Cancellations</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Can I cancel my reservation?</div>
+                    <div class="faq-answer">
+                        Yes, you can cancel confirmed reservations through the "My Reservations" page. Click the "Cancel" button on your reservation. Please note that cancellation policies apply.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What is the cancellation policy?</div>
+                    <div class="faq-answer">
+                        • <strong>Free cancellation</strong> up to 7 days before check-in<br>
+                        • <strong>50% refund</strong> for cancellations 3-7 days before check-in<br>
+                        • <strong>No refund</strong> for cancellations less than 3 days before check-in<br>
+                        Special rates may have different cancellation policies.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How long does it take to receive a refund?</div>
+                    <div class="faq-answer">
+                        Refunds are processed within 5-7 business days after cancellation. The refund will be credited to the original payment method used during booking.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technical Support -->
+            <div class="help-section" id="technical">
+                <div class="help-section-title">🛠️ Technical Support</div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">The website is loading slowly</div>
+                    <div class="faq-answer">
+                        Try clearing your browser cache and refreshing the page. If the problem persists, try using a different browser or device. You can also contact our support team at support@oceanview.com.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">I'm having trouble logging in</div>
+                    <div class="faq-answer">
+                        Make sure you're using the correct email and password. If you forgot your password, click "Forgot Password?" on the login page. If you continue having issues, contact our support team.
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">My reservation didn't go through</div>
+                    <div class="faq-answer">
+                        Check your internet connection and try again. If the problem persists, check your "My Reservations" page to see if it was created. Contact support if you were charged but didn't receive a confirmation.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Support -->
+            <div class="help-section">
+                <div class="help-section-title">📞 Contact Us</div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">support@oceanview.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">(555) 123-4567</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-label">Hours</div>
+                        <div class="contact-value">24/7 Support</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="help-section">
+                <div class="help-section-title">✉️ Send us a Message</div>
+                
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="contactName">
+                            Name
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="contactName" 
+                            name="contactName"
+                            required
+                            placeholder="Your name"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactEmail">
+                            Email
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="contactEmail" 
+                            name="contactEmail"
+                            required
+                            placeholder="Your email"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactSubject">
+                            Subject
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="contactSubject" 
+                            name="contactSubject"
+                            required
+                            placeholder="What can we help you with?"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactMessage">
+                            Message
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="contactMessage" 
+                            name="contactMessage"
+                            required
+                            placeholder="Please describe your issue..."
+                            rows="5"
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ocean View Reservation System. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        /**
+         * Help & Support Page Handler
+         */
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // DOM Elements
+        const alertContainer = document.getElementById('alertContainer');
+        const userNameSpan = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const contactForm = document.getElementById('contactForm');
+        
+        /**
+         * Get authentication token
+         */
+        function getAuthToken() {
+            return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        }
+        
+        /**
+         * Check if user is authenticated
+         */
+        function checkAuthentication() {
+            const token = getAuthToken();
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        /**
+         * Display alert message
+         */
+        function showAlert(message, type = 'danger') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            alertContainer.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        /**
+         * Load user profile
+         */
+        async function loadUserProfile() {
+            try {
+                const token = getAuthToken();
+                const response = await fetch(`${API_BASE_URL}/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    userNameSpan.textContent = data.firstName || 'User';
+                    document.getElementById('contactEmail').value = data.email || '';
+                    document.getElementById('contactName').value = `${data.firstName || ''} ${data.lastName || ''}`.trim();
+                } else if (response.status === 401) {
+                    logoutUser();
+                }
+            } catch (error) {
+                console.error('Error loading user profile:', error);
+            }
+        }
+        
+        /**
+         * Toggle FAQ item
+         */
+        function toggleFaq(element) {
+            element.classList.toggle('open');
+        }
+        
+        /**
+         * Scroll to section
+         */
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        /**
+         * Handle contact form submission
+         */
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!contactForm.checkValidity()) {
+                contactForm.classList.add('was-validated');
+                return;
+            }
+            
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            try {
+                // In a real application, this would send to a backend endpoint
+                showAlert('Thank you for your message! We\'ll get back to you soon.', 'success');
+                contactForm.reset();
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showAlert('Failed to send message. Please try again.', 'danger');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+        });
+        
+        /**
+         * Logout user
+         */
+        function logoutUser() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userInfo');
+            sessionStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+        
+        /**
+         * Initialize page
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!checkAuthentication()) {
+                return;
+            }
+            
+            // Load user profile
+            loadUserProfile();
+            
+            // Setup logout button
+            logoutBtn.addEventListener('click', logoutUser);
+        });
+    </script>
+</body>
+</html>
