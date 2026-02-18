@@ -13,10 +13,10 @@ import java.util.Optional;
 public interface RoomRepository extends JpaRepository<Room, Long> {
     Optional<Room> findByRoomNumber(String roomNumber);
 
-    List<Room> findByAvailableTrue();
+    List<Room> findByStatus(String status);
 
     List<Room> findByRoomType(String roomType);
 
-    @Query("SELECT r FROM Room r WHERE r.available = true AND r.capacity >= :capacity")
+    @Query("SELECT r FROM Room r WHERE r.status = 'AVAILABLE' AND r.capacity >= :capacity")
     List<Room> findAvailableRoomsByCapacity(@Param("capacity") Integer capacity);
 }

@@ -63,6 +63,11 @@ public class TestDataBuilder {
             return this;
         }
 
+        public UserBuilder withUsername(String username) {
+            this.email = username;
+            return this;
+        }
+
         public UserBuilder withPassword(String password) {
             this.password = password;
             return this;
@@ -78,7 +83,19 @@ public class TestDataBuilder {
             return this;
         }
 
+        public UserBuilder withRole(String roleName) {
+            this.role = new Role();
+            this.role.setName(roleName);
+            this.role.setDescription(roleName + " Role");
+            return this;
+        }
+
         public UserBuilder inactive() {
+            this.isActive = false;
+            return this;
+        }
+
+        public UserBuilder disabled() {
             this.isActive = false;
             return this;
         }

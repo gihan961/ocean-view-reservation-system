@@ -65,4 +65,26 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @return true if email exists, false otherwise
      */
     boolean existsByEmail(String email);
+
+    /**
+     * Find a user by username (alias for email).
+     * Provides compatibility with different naming conventions.
+     * 
+     * @param username User's username (email)
+     * @return Optional containing user if found, empty otherwise
+     */
+    default Optional<User> findByUsername(String username) {
+        return findByEmail(username);
+    }
+
+    /**
+     * Check if username (email) already exists.
+     * Provides compatibility with different naming conventions.
+     * 
+     * @param username Username (email) to check
+     * @return true if username exists, false otherwise
+     */
+    default boolean existsByUsername(String username) {
+        return existsByEmail(username);
+    }
 }

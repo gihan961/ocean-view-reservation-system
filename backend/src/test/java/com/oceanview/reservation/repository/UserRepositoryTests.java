@@ -263,7 +263,7 @@ class UserRepositoryTests {
 
         // Assert
         assertTrue(foundUser.isPresent());
-        assertEquals("ADMIN", foundUser.get().getRole());
+        assertEquals("ADMIN", foundUser.get().getRole().getName());
     }
 
     @Test

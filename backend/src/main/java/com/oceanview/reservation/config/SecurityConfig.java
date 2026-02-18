@@ -2,7 +2,7 @@ package com.oceanview.reservation.config;
 
 import com.oceanview.reservation.security.JwtAuthenticationFilter;
 import com.oceanview.reservation.service.AuthenticationService;
-import lombok.RequiredArgsConstructor;
+import com.oceanview.reservation.util.JwtUtil;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -53,11 +53,7 @@ import java.util.Arrays;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
-@RequiredArgsConstructor
 public class SecurityConfig {
-
-    private final AuthenticationService authenticationService;
-    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     /**
      * Password encoder bean using BCrypt algorithm.
@@ -79,12 +75,13 @@ public class SecurityConfig {
      * DAO authentication provider for username/password authentication.
      * Uses UserDetailsService to load users and PasswordEncoder for verification.
      *
+     * @param authenticationService the authentication service implementation
      * @return DaoAuthenticationProvider configured with service and encoder
      */
     @Bean
-    public DaoAuthenticationProvider authenticationProvider() {
+    public DaoAuthenticationProvider authenticationProvider(AuthenticationService authenticationService) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-        provider.setUserDetailsService(userDetailsService());
+        provider.setUserDetailsService(authenticationService);
         provider.setPasswordEncoder(passwordEncoder());
         return provider;
     }
@@ -93,10 +90,11 @@ public class SecurityConfig {
      * UserDetailsService bean that loads user details for authentication.
      * Implemented by AuthenticationService which queries the database.
      *
+     * @param authenticationService the authentication service implementation
      * @return AuthenticationService as UserDetailsService
      */
     @Bean
-    public UserDetailsService userDetailsService() {
+    public UserDetailsService userDetailsService(AuthenticationService authenticationService) {
         return authenticationService;
     }
 
@@ -114,6 +112,19 @@ public class SecurityConfig {
     }
 
     /**
+     * JWT Authentication Filter bean.
+     * Validates JWT tokens from requests and sets SecurityContext.
+     * 
+     * @param jwtUtil JWT utility for token validation
+     * @param authenticationService service for loading user details
+     * @return configured JwtAuthenticationFilter
+     */
+    @Bean
+    public JwtAuthenticationFilter jwtAuthenticationFilter(JwtUtil jwtUtil, AuthenticationService authenticationService) {
+        return new JwtAuthenticationFilter(jwtUtil, authenticationService);
+    }
+
+    /**
      * Security filter chain configuration for HTTP security.
      * 
      * Security Rules:
@@ -125,11 +136,13 @@ public class SecurityConfig {
      * 6. Session management: stateless (JWT) or session-based (default)
      * 
      * @param http the HttpSecurity object to configure
+     * @param jwtAuthenticationFilter the JWT filter (auto-wired)
+     * @param authenticationService the authentication service for dependency injection
      * @return configured SecurityFilterChain
      * @throws Exception if configuration fails
      */
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter, AuthenticationService authenticationService) throws Exception {
         http
                 // CORS configuration
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
@@ -201,7 +214,7 @@ public class SecurityConfig {
                 )
 
                 // Set authentication provider
-                .authenticationProvider(authenticationProvider())
+                .authenticationProvider(authenticationProvider(authenticationService))
 
                 // Add JWT filter before UsernamePasswordAuthenticationFilter
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

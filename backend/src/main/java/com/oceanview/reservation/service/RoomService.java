@@ -51,7 +51,7 @@ public class RoomService {
     }
 
     public List<RoomDTO> getAvailableRooms() {
-        return roomRepository.findByAvailableTrue()
+        return roomRepository.findByStatus("AVAILABLE")
                 .stream()
                 .map(this::mapToDTO)
                 .collect(Collectors.toList());

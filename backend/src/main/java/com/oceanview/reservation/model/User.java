@@ -157,6 +157,54 @@ public class User {
     }
 
     /**
+     * Get username (alias for email).
+     * Used for authentication and testing compatibility.
+     */
+    public String getUsername() {
+        return this.email;
+    }
+
+    /**
+     * Set username (alias for email).
+     * Used for authentication and testing compatibility.
+     */
+    public void setUsername(String username) {
+        this.email = username;
+    }
+
+    /**
+     * Get phone number (alias for phoneNumber).
+     * Provides compatibility with different naming conventions.
+     */
+    public String getPhone() {
+        return this.phoneNumber;
+    }
+
+    /**
+     * Set phone number (alias for phoneNumber).
+     * Provides compatibility with different naming conventions.
+     */
+    public void setPhone(String phone) {
+        this.phoneNumber = phone;
+    }
+
+    /**
+     * Get enabled status (alias for isActive).
+     * Used for Spring Security UserDetails interface compatibility.
+     */
+    public Boolean getEnabled() {
+        return this.isActive;
+    }
+
+    /**
+     * Set enabled status (alias for isActive).
+     * Used for Spring Security UserDetails interface compatibility.
+     */
+    public void setEnabled(Boolean enabled) {
+        this.isActive = enabled;
+    }
+
+    /**
      * Get user's full name.
      * 
      * @return concatenated first and last name

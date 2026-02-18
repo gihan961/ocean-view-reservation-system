@@ -49,7 +49,6 @@ import java.io.IOException;
  * @version 1.0
  * @since 2026-02-15
  */
-@Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
